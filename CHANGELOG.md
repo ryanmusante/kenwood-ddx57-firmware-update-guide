@@ -3,6 +3,32 @@ Changes for kenwood-ddx57-firmware-update-guide
 
 Newest first. Versioning is MAJOR.MINOR.PATCH.
 
+1.1.0 - 2026-12-03
+------------------
+
+  - pdf: new cover: a full-bleed navy title page with the update table,
+    four key facts (package, USB drive, time on the unit, engine) and the
+    contents in three parts
+  - pdf: group the sections into three parts (Prepare, Update in the car,
+    Troubleshoot and follow up), each opening with a short summary and its
+    own contents
+  - pdf: move the pre-flight checklist from section 10 to section 6, ahead
+    of the update procedure; sections 6 to 9 become 7 to 10, and the other
+    variant note and the outcome table point to the new numbers
+  - pdf: put Kenwood's rule against other USB specifications ahead of the
+    requirements table
+  - pdf: restyle the figures, callouts, steps and checklists to match the
+    cover; Figure 1 tags the APP and MCU layers with the phase that
+    rewrites each
+  - pdf: the running head names the part; the version moves to the footer
+    with the source check date and the page number
+  - pdf: rebuild with WeasyPrint as a tagged PDF with a PDF/UA-1
+    identifier, document language and bookmarks; Inter replaces
+    Liberation Sans and DejaVu Sans, code stays in DejaVu Sans Mono;
+    9 pages, was 7
+  - readme: version, checksum, page count, section order
+
+
 1.0.3 - 2026-11-21
 ------------------
 
