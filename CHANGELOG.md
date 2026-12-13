@@ -3,6 +3,53 @@ Changes for kenwood-ddx57-firmware-update-guide
 
 Newest first. Versioning is MAJOR.MINOR.PATCH.
 
+1.2.1 - 2026-12-12
+------------------
+
+- Stop the fish verification block on the first failed comparison.
+  Require one final success message after all three comparisons and
+  the directory listing succeed.
+- Wait for udev before reading disk details. Check for three nonempty
+  regular files and exclude the dot and dot-dot directory entries.
+- Clarify which MCU row to use and what to do if a row A suffix changes.
+- Compare file sizes in bytes on macOS and Windows. Distinguish file
+  length from allocated disk space and explain the limit of size checks.
+- Update the command references, README and PDF checksum.
+
+1.2.0 - 2026-12-12
+------------------
+
+- Check the exact model, APP pattern and both supported MCU rows before
+  downloading. Treat earlier screen values as a worked example.
+- Show all ten Kenwood steps together with both reboots and the two
+  permitted drive removals in the normal procedure.
+- Separate a brief blank screen from Kenwood’s guidance for no display
+  lasting more than five minutes. Remove unsupported phase retries.
+- Add outdoor parking and carbon monoxide precautions.
+- Distinguish Kenwood’s USB requirements from optional formatting choices.
+  Replace the blanket Windows FAT32 limit with current platform guidance.
+- Use a fresh extraction directory, check the mountpoint, refuse overwrites,
+  compare each file and eject safely in fish. Expand macOS and Windows steps.
+- Separate archive consistency checks from publisher authentication.
+  Direct readers to the software agreement before the download.
+- Rebuild the nine-page Letter PDF with a linked contents page, bookmarks,
+  source links and space for the actual before and after values.
+- Show filename extensions on macOS and Windows before checking names.
+- Require both vfat and FAT32 before copying on Linux.
+- Update README navigation, attribution and PDF verification.
+- Restore the complete CC BY 4.0 text, including Section 6 numbering,
+  the two considerations links and the CC0 notice for the license text.
+
+Historical notes
+----------------
+
+The entries below preserve earlier release descriptions. Use the current
+guide for instructions. Older references to an APP-only result describe
+the displayed versions and do not authorize skipping the MCU step.
+The original file list did not include a DOCX. The initial README listing
+was corrected in the next commit. Earlier source-check dates are historical
+reports and cannot be independently reconstructed from these files.
+
 1.1.0 - 2026-12-03
 ------------------
 
