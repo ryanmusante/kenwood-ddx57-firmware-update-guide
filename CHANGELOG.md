@@ -1,154 +1,152 @@
-Changes for kenwood-ddx57-firmware-update-guide
-===============================================
+# Changelog
 
-Newest first. Versioning is MAJOR.MINOR.PATCH.
+This changelog follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
+The Kenwood DDX57 guide uses major.minor.patch numbering independent of receiver firmware.
 
-1.2.1 - 2026-12-12
-------------------
+## Contents navigation - 2026-12-17
 
-- Stop the fish verification block on the first failed comparison.
-  Require one final success message after all three comparisons and
-  the directory listing succeed.
-- Wait for udev before reading disk details. Check for three nonempty
-  regular files and exclude the dot and dot-dot directory entries.
-- Clarify which MCU row to use and what to do if a row A suffix changes.
-- Compare file sizes in bytes on macOS and Windows. Distinguish file
-  length from allocated disk space and explain the limit of size checks.
-- Update the command references, README and PDF checksum.
+### Fixed
 
-1.2.0 - 2026-12-12
-------------------
+- Kept the link to page 10 with the other contents entries in the cover’s text and tag order.
 
-- Check the exact model, APP pattern and both supported MCU rows before
-  downloading. Treat earlier screen values as a worked example.
-- Show all ten Kenwood steps together with both reboots and the two
-  permitted drive removals in the normal procedure.
-- Separate a brief blank screen from Kenwood’s guidance for no display
-  lasting more than five minutes. Remove unsupported phase retries.
-- Add outdoor parking and carbon monoxide precautions.
-- Distinguish Kenwood’s USB requirements from optional formatting choices.
-  Replace the blanket Windows FAT32 limit with current platform guidance.
-- Use a fresh extraction directory, check the mountpoint, refuse overwrites,
-  compare each file and eject safely in fish. Expand macOS and Windows steps.
-- Separate archive consistency checks from publisher authentication.
-  Direct readers to the software agreement before the download.
-- Rebuild the nine-page Letter PDF with a linked contents page, bookmarks,
-  source links and space for the actual before and after values.
-- Show filename extensions on macOS and Windows before checking names.
-- Require both vfat and FAT32 before copying on Linux.
-- Update README navigation, attribution and PDF verification.
-- Restore the complete CC BY 4.0 text, including Section 6 numbering,
-  the two considerations links and the CC0 notice for the license text.
+## 1.2.2 field corrections - 2026-12-16
 
-Historical notes
-----------------
+### Changed
 
-The entries below preserve earlier release descriptions. Use the current
-guide for instructions. Older references to an APP-only result describe
-the displayed versions and do not authorize skipping the MCU step.
-The original file list did not include a DOCX. The initial README listing
-was corrected in the next commit. Earlier source-check dates are historical
-reports and cannot be independently reconstructed from these files.
+- Clarified where to check USB requirements, when to stay in the same fish session and which versions to photograph before updating.
+- Replaced the writing lines on pages 2 and 8 with guidance on identifying the model and matching the APP and MCU. Kept all four preparation checks and three post-update tests as instructions.
+- Added Kenwood’s precautions about a hot USB drive, receiver controls and settings that may reset.
 
-1.1.0 - 2026-12-03
-------------------
+### Fixed
 
-  - pdf: new cover: a full-bleed navy title page with the update table,
-    four key facts (package, USB drive, time on the unit, engine) and the
-    contents in three parts
-  - pdf: group the sections into three parts (Prepare, Update in the car,
-    Troubleshoot and follow up), each opening with a short summary and its
-    own contents
-  - pdf: move the pre-flight checklist from section 10 to section 6, ahead
-    of the update procedure; sections 6 to 9 become 7 to 10, and the other
-    variant note and the outcome table point to the new numbers
-  - pdf: put Kenwood's rule against other USB specifications ahead of the
-    requirements table
-  - pdf: restyle the figures, callouts, steps and checklists to match the
-    cover; Figure 1 tags the APP and MCU layers with the phase that
-    rewrites each
-  - pdf: the running head names the part; the version moves to the footer
-    with the source check date and the page number
-  - pdf: rebuild with WeasyPrint as a tagged PDF with a PDF/UA-1
-    identifier, document language and bookmarks; Inter replaces
-    Liberation Sans and DejaVu Sans, code stays in DejaVu Sans Mono;
-    9 pages, was 7
-  - readme: version, checksum, page count, section order
+- Aligned the cover’s time allowance with page 7. Reserved about five minutes for the two writes and extra time for reboots and verification.
+- Clarified how to handle an older MCU suffix and how to recognize a completed row A update.
+- Tested the extraction, copy and comparison examples with dummy files, including an existing destination and a changed byte. No firmware or receiver was involved.
 
+## Expanded guide 1.2.2 - 2026-12-16
 
-1.0.3 - 2026-11-21
-------------------
+### Added
 
-  - pdf: show Kenwood's MCU string in monospace in Verify, as the APP one
-    already is
-  - pdf: note Kenwood's listed size, 48.5 MB, beside ls -l in the download
-    check
-  - pdf: set the subtitle on two balanced lines instead of leaving
-    "Windows" alone on the second
-  - readme: version and checksum
+- Expanded the [guide](ddx57-firmware-update-guide.pdf) from nine pages to ten, keeping the [ten update steps on page 7](ddx57-firmware-update-guide.pdf#page=7).
+- Added [three worked results](ddx57-firmware-update-guide.pdf#page=10) and a list of details to record for Kenwood support.
+- Linked the receiver manual, direct USB connection requirements and drive checks.
 
+### Changed
 
-1.0.2 - 2026-11-21
-------------------
+- Distinguished the 16 June release for both models from the 5 November firmware index.
+- Clarified that `K6` came from the example receiver. Kenwood specifies the MCU suffix.
+- Clarified that row A can keep its MCU version. Both rows still require the target APP. A matching MCU alone is insufficient.
+- Specified when to check engine and receiver power before inserting the drive. Warned against interrupting an update that exceeds the time estimate.
 
-  - pdf: replace the note that suggested trying a USB 3 stick first with
-    Kenwood's rule that other USB specifications cannot update
-  - pdf: add the confirmation page that Agree (Download) opens, and have
-    step 4 compare the archive's file list rather than expect three files
-  - pdf: word the security row as Kenwood does (security function) and
-    spell out "confirmation page" in the USB rows
-  - pdf: name the Linux tools the commands need, with the pacman line
-    that installs them
-  - pdf: name the volume KWUPDATE in the macOS and Windows rows; cite
-    Apple's partition schemes page for Master Boot Record and Microsoft
-    Learn for the 32 GB FAT32 limit
-  - pdf: drop the DDX5707S_09.zip name and size, which Kenwood no longer
-    lists
-  - pdf: show the APP target in Kenwood's notation, like the MCU one, and
-    say in Verify what Kenwood prints
-  - pdf: name the SETUP screen as the instruction manual does, without the
-    unverified gear shape, and cite the manual (B5H-0358-23)
-  - pdf, readme: word the unusable-receiver warning as Kenwood does: an
-    error during the update
-  - pdf: re-check every web source on 2026-11-21; the support index row
-    keeps its 2026-10-03 reading
-  - pdf: Figure 2 marks the update window rather than the car; Figure 4's
-    step 4 arrow now lands on step 5
-  - pdf: regenerate the whole file: one font subset per face, bullets and
-    checklist text in the body face, code shading within the margins
-  - readme: version, checksum, APP target notation, Apple page title,
-    support index read date, four new sources
+## 1.2.2 - 2026-12-15
 
+### Added
 
-1.0.1 - 2026-10-29
-------------------
+- Added checks for imported receivers and ambiguous MCU suffixes. US support listings alone cannot establish the market of sale.
+- Restored the example SDK value, the phone disconnection reminder and the instruction to photograph both results.
+- Added an exhaust warning to the cover and allowed about ten minutes for both updates, reboots and checks.
 
-  - readme: refresh the PDF checksum; drop the DOCX one, as only the PDF
-    ships; name the MCU 210521_1A/1B variant
-  - pdf: print the version in the page header, date the document metadata,
-    and cite the Software Information photo without its file name
-  - pdf: drop the unused, unembedded Helvetica resource
-  - pdf: name Kenwood's second DDX5707S/DDX57S row (MCU 210521_1A/1B, APP
-    only) and add the APP 220124 + MCU 240525_1E outcome
-  - pdf: label Figure 2's reboot slot, fit Figure 3's title in its box, and
-    mark Figure 1's layer roles as inferred
-  - pdf: cite the confirmation page for the USB rows, print Kenwood's
-    wildcards, and link the source URLs, breaking long ones at / or &
-  - readme, pdf: link Apple's Disk Utility page without the Latin America
-    locale and the macOS 10.15 edition
-  - changelog: kernel.org layout
+### Changed
 
+- Directed readers to Kenwood for mismatches before retrying. Both rows follow the full procedure.
+- Repeated the Linux mount check before comparison and clarified device names, partial copies and empty files.
+- Set the PDF to open with bookmarks and updated the verification command.
 
-1.0.0 - 2026-10-04
-------------------
+### Removed
 
-  - guide: initial release for Kenwood DDX5707S_10.zip (APP 260402,
-    MCU 240525_1E)
-  - guide: eligibility, requirements, download, USB prep, two-phase
-    procedure
-  - guide: verify step with outcome table, troubleshooting, two checklists
-  - guide: every factual line verified against kenwood.com on 2026-10-03
-  - guide: inferences and assumptions labeled as such in the text
-  - pdf: 7 pages, Letter, four figures (layers, timeline, USB state, flow)
-  - docx: editable copy of the same content
-  - license: CC BY 4.0 (LICENSE at the repo root)
+- Omitted the Content Credentials of the [12 December original](https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/blob/66b6b20c37bce1fc7641991f76b362e8b16b2aa7/ddx57-firmware-update-guide.pdf). The revised PDF is unsigned.
+
+### Fixed
+
+- Replaced overlapping contents links with one named link per row.
+
+## 1.2.1 - 2026-12-12
+
+### Changed
+
+- Required Linux users to wait for udev and check for three nonempty regular files.
+- Explained how to select the MCU row and when to question a changed row A suffix.
+- Distinguished file size in bytes from allocated space on macOS and Windows. Matching sizes alone cannot prove identical contents.
+
+### Fixed
+
+- Stopped the fish check at the first failed comparison. Reserved the final success message for three matching files and a successful directory listing.
+
+## 1.2.0 - 2026-12-12
+
+### Added
+
+- Added model, APP and MCU checks before download. Identified earlier screen values as examples.
+- Added outdoor parking and carbon monoxide precautions.
+- Added linked contents, source links and space to record both sets of versions.
+
+### Changed
+
+- Presented all ten steps together, including both reboots and the two points when the drive can be removed.
+- Distinguished a brief blank screen from Kenwood’s guidance for a continuously blank display lasting more than five minutes.
+- Separated the software agreement and publisher verification from checks for archive damage.
+- Required a fresh extraction directory, a mounted FAT32 volume reported as `vfat`, overwrite protection, file comparisons and safe ejection on Linux.
+- Added filename extension checks on macOS and Windows and separated Kenwood’s USB requirements from optional formatting choices.
+
+### Removed
+
+- Removed unsupported instructions to retry a single update stage.
+
+### Fixed
+
+- Replaced the blanket Windows FAT32 size limit with platform-specific guidance.
+- Restored the full CC BY 4.0 license, including Section 6 numbering, both considerations links and the CC0 notice.
+
+## 1.1.0 - 2026-12-03
+
+### Changed
+
+- Expanded the guide from seven to nine pages and grouped preparation, in-car updates and troubleshooting into three parts.
+- Moved the checklist ahead of the procedure and highlighted Kenwood’s USB restrictions.
+- Labeled the APP and MCU stages in Figure 1 and added the update table to the cover.
+- Rebuilt the guide as a tagged PDF with bookmarks, document language and a PDF/UA-1 identifier.
+
+## 1.0.3 - 2026-11-21
+
+### Changed
+
+- Added Kenwood’s listed size of 48.5 MB to the download check and displayed both version strings in monospace.
+
+## 1.0.2 - 2026-11-21
+
+### Added
+
+- Added the download confirmation page, archive file list check and required Linux tools.
+- Cited manual B5H-0358-23 for SETUP and added partitioning references for macOS and Windows.
+
+### Removed
+
+- Removed the obsolete `DDX5707S_09.zip` listing.
+
+### Fixed
+
+- Replaced the suggestion to try USB 3 with Kenwood’s USB 2.0 requirement.
+- Matched Kenwood’s APP notation and warning that an update error can leave the receiver unusable.
+- Corrected the update timeline and the transition from step 4 to step 5.
+
+## 1.0.1 - 2026-10-29
+
+### Added
+
+- Documented the `210521_1A` and `210521_1B` variants. An unchanged MCU after success never justifies skipping the MCU step.
+- Added the incomplete result with APP `220124` and MCU `240525_1E`.
+
+### Fixed
+
+- Corrected the README inventory and checksum. The original distribution contained a PDF only, despite the DOCX listing.
+- Clarified the reboot diagram, marked inferred layer roles and linked the USB and Disk Utility sources.
+
+## 1.0.0 - 2026-10-04
+
+The original notes reported a source check on 2026-10-03. The archived files do not independently confirm earlier review dates.
+
+### Added
+
+- Published the seven-page CC BY 4.0 guide to `DDX5707S_10.zip` for DDX5707S and DDX57S receivers.
+- Covered eligibility, download, USB preparation, both update stages and verification of APP `260402` and the applicable MCU result.
+- Included four figures, two checklists, an outcome table and troubleshooting advice.
