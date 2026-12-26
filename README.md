@@ -1,179 +1,226 @@
 # Kenwood DDX57 Firmware Update Guide
 
-**[Open the 10-page guide](ddx57-firmware-update-guide.pdf)** · [Match the receiver](#match-the-installed-pair) · [Prepare the drive](#prepare-the-drive) · [Verify the result](#verify-the-result) · [Changelog](CHANGELOG.md) · [License](LICENSE)
+**[Open the 10-page guide](ddx57-firmware-update-guide.pdf)** · [Match the receiver](#match-the-installed-pair) · [Prepare the drive](#prepare-the-drive) · [Verify the result](#verify-the-result) · [Verify the download](#verify-the-download) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 
-Version 1.2.2 · Guide text dated 16 December 2026 · Reading order revised 17 December 2026
+**Version 1.3.0** · 25 December 2026 · 10 pages, US Letter · Linearized PDF 1.7 (PDF/UA-1) · [CC BY 4.0](LICENSE) · [Changelog](CHANGELOG.md)
 
-For **DDX5707S** and **DDX57S** receivers only. This independent guide covers
-Kenwood’s `DDX5707S_10.zip` update. Kenwood lists 48.5 MB and describes a
-stability improvement dated 16 June 2026. This package contains documentation only. Obtain the firmware from [Kenwood](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e3/eng.html) after
-reading the update guide and accepting the software agreement.
+Download the PDF before you use it. GitHub’s preview ignores the links and bookmarks inside a PDF.
 
-**Start with the receiver.** Compare both version strings with the [table on page 2](ddx57-firmware-update-guide.pdf#page=2) before preparing a drive. If you have already attempted the update, go to [results and recovery on page 8](ddx57-firmware-update-guide.pdf#page=8) first.
+For **DDX5707S** and **DDX57S** receivers only. This guide covers Kenwood’s
+`DDX5707S_10.zip` update (`48.5 MB`), dated 16 June 2026 with the release note
+`"Improved functions."` (prior 2020–2024 releases noted stability improvements).
+This repository contains documentation only. Obtain the firmware directly from
+[Kenwood](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e3/eng.html) after
+reading the official update guide and accepting the software license agreement.
+
+> [!IMPORTANT]
+> **Start with the receiver.** Compare both installed version strings against the
+> [table on page 2](ddx57-firmware-update-guide.pdf#page=2) before preparing a
+> USB drive. If you have already attempted an update, go straight to
+> [results and recovery on page 8](ddx57-firmware-update-guide.pdf#page=8).
 
 ## Check the receiver before downloading
 
-1. Park safely. Check the model on the unit or its paperwork. The software prefix `DDX57` alone cannot identify the receiver.
-2. Press **MENU**, tap the gear to open **SETUP**, then select **Special → Software Information**. The [receiver manual, page 45](https://manuals.jvckenwood.com/download/files/B5H-0358-23_K_En.pdf#page=45) shows the menu. Avoid **Initialize**, which resets settings.
-3. Photograph or copy the complete APP and MCU strings. Save your presets and audio settings. A firmware update can reset them.
+1. Park safely outdoors. Confirm the exact model on the chassis label, faceplate
+   or original sales paperwork. The software prefix `DDX57` alone cannot identify
+   the receiver.
+2. Press **MENU**, tap the gear icon to open **SETUP**, then select
+   **Special → Software Information**. The
+   [instruction manual, page 45](https://manuals.jvckenwood.com/download/files/B5H-0358-23_K_En.pdf#page=45)
+   shows the menu (no parking-brake lockout applies to `Special`). Avoid
+   **Initialize**, which resets settings.
+3. Photograph the complete `APP` and `MCU` strings. Record your radio presets,
+   EQ curve, Bass Boost and Time Alignment settings in case the update resets
+   them.
 
-This guide uses [Kenwood USA’s receiver list](https://www.kenwood.com/usa/car/caraudio/navigation_multimedia/)
-and the English manual for these two models. For an imported unit or an
-uncertain market of sale, confirm the package with Kenwood in the original
-sales region before updating.
+### Excluded DDX57-prefix models
 
-**Which date applies?** On the [DDX5707S](https://www.kenwood.com/cs/ce/index.php?model=DDX5707S&lang=english) and [DDX57S](https://www.kenwood.com/cs/ce/index.php?model=DDX57S&lang=english) support pages, use **Firmware Updates** under the model name. Both entries point to the 16 June 2026 release. The 5 November 2026 link near the top opens the [index for many receivers](https://www.kenwood.com/cs/ce/firmware/). If the model entry has changed, check the new instructions before preparing the drive.
+Do not apply `DDX5707S_10.zip` to other receivers sharing the `DDX57` prefix:
 
-### Before and after the update
+| Excluded model | Year | Separate Kenwood portal | Notes |
+| --- | --- | --- | --- |
+| `DDX5706S` | 2019 | `2019/2019a` | Distinct hardware and firmware branch |
+| `DDX575BT` | 2018 | `2018/2018h` | Uses `S_V1_2_1451_1000.zip` family |
+| `DDX574BH` | 2017 | `2017/2017c` | Uses `17DDX5_ENT_APP` family |
+| `DDX573BH` | 2016 | `2016/2016f` | 2016 DVD receiver platform |
+| `DDX5705S` | — | None | Common retailer mislisting for `DDX5707S`; check chassis label |
 
-Take a photograph of **Software Information** while safely parked. Use the complete APP and MCU strings to choose a row in the table. Keep that row for both checks. After the second restart, compare the display with the expected pair on [page 8](ddx57-firmware-update-guide.pdf#page=8).
+This guide references
+[Kenwood USA’s receiver catalog](https://www.kenwood.com/usa/car/caraudio/navigation_multimedia/)
+and the English manual `B5H-0358-23`. For an imported unit or uncertain market
+of sale, confirm compatibility with Kenwood in the original sales region (such
+as [Kenwood Canada](https://www.kenwood.com/ca/car/support/)) before updating.
 
-Check the version table before connecting the drive. If you cannot identify the starting row, stop and contact Kenwood.
+**Which date applies?** On the
+[DDX5707S](https://www.kenwood.com/cs/ce/index.php?model=DDX5707S&lang=english)
+and [DDX57S](https://www.kenwood.com/cs/ce/index.php?model=DDX57S&lang=english)
+support pages, choose **Firmware Updates** beneath the model name. Both point to
+the 16 June 2026 release. The 5 November 2026 entry near the top of the page
+opens the [multi-receiver firmware index](https://www.kenwood.com/cs/ce/firmware/).
+If `www.kenwood.com` displays a scheduled holiday or server maintenance notice,
+wait until official hosting resumes rather than downloading firmware from
+third-party mirrors.
 
 ### Match the installed pair
 
-[Kenwood’s version table](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e/pdf/20DMXs_FWupdate_en.pdf) covers several receiver families. Use the **DDX5707S / DDX57S** rows immediately above **DDX5020S**. The latter has a different APP target. A and B are labels in this guide. The starting APP must be **`220124-V1.6.*` or earlier** for both rows.
+[Kenwood’s version table](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e/pdf/20DMXs_FWupdate_en.pdf)
+covers several 2020 receiver families. Use the **DDX5707S / DDX57S** rows
+immediately above **DDX5020S** (which has a different APP target). Labels `A`
+and `B` are used throughout this guide. Both rows require a starting `APP` of
+**`220124-V1.6.*` or earlier**.
 
 | Row | Starting MCU | Expected APP | Expected MCU |
 | --- | --- | --- | --- |
 | A | `210521_1A` or `210521_1B` | `260402-V1.6.*.****` | `210521_1A` or `210521_1B` |
 | B | `221207_1E` or earlier | `260402-V1.6.*.****` | `240525_1E` |
 
-Asterisks represent variable digits. Kenwood lists no separate SDK target for these models.
+Asterisks stand for variable build digits. Kenwood lists no separate SDK target.
 
-- **Already current.** Before starting, skip this release if the installed APP and MCU together match an expected pair and there was no interruption or error. For example, `260402-V1.6.*.****` with `240525_1E` is the result for B.
-- **Eligible starting pair.** Check the APP limit first. Use A for an exact MCU match before considering the date in B. Record the row you chose and use that same row after the update.
-- **Uncertain or partial result.** A date alone cannot establish eligibility. Ask [Kenwood support](https://www.kenwood.com/usa/car/support/) about an unclear older suffix, an unlisted pair, an interrupted update or a mismatch. If your row A suffix changed, confirm the result with Kenwood even though both suffixes appear in the table.
+- **Already current.** Skip this update if the installed `APP` and `MCU`
+  together already match your expected pair with no prior interruption or error.
+- **Eligible starting pair.** Verify the `APP` limit first. Check Row A for an
+  exact `MCU` match before applying the date condition in Row B. Keep your
+  chosen row for post-update verification on
+  [page 8](ddx57-firmware-update-guide.pdf#page=8).
+- **Uncertain or partial result.** A date alone cannot establish eligibility.
+  Contact [Kenwood support](https://www.kenwood.com/usa/car/support/) about an
+  unlisted suffix, an interrupted attempt or a post-update mismatch.
 
-### Worked example from the earlier editions
+### Worked example from earlier editions
 
-Earlier editions reported APP `DDX57-220124-V1.6.4.9064` and MCU
-`DDX57-K6_221207_1E`. Those values illustrate row B on an eligible model.
-They also recorded SDK `39.0.0.0.18.0.0.0`. That value is specific to
-the example. Kenwood’s table gives only the APP and MCU targets. Record the
-full strings shown on your own unit before and after the update. In the
-example, compare `221207_1E` with the MCU column. Kenwood gives the
-expected suffix `240525_1E` for row B and does not specify a `K6` prefix.
-
-**If only the MCU matches row B after an attempt**, stop. For example,
-the original APP `220124-V1.6.4.9064` alongside MCU `240525_1E` falls
-short of the required APP version. These numbers cannot tell you which
-stage failed. Record the result and contact Kenwood before trying again.
+Earlier editions recorded `APP` `DDX57-220124-V1.6.4.9064`, `MCU`
+`DDX57-K6_221207_1E` and `SDK` `39.0.0.0.18.0.0.0` on an eligible Row B unit.
+Kenwood’s table specifies only the `MCU` suffix (`240525_1E` after update)
+without a `K6` prefix. If only `MCU` matches Row B after an attempt (for
+example, `220124-V1.6.4.9064` paired with `240525_1E`), stop, record both values
+and contact Kenwood before retrying.
 
 ## Prepare the drive
 
-Use a **USB 2.0 flash drive rated 8–32 GB, formatted FAT32**. [Kenwood’s update requirements](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e3/eng2.html) apply even if the receiver plays music from other drive formats. Choose a drive without a security function or audio files.
+Use a **USB 2.0 Type-A flash drive rated 8–32 GB**, partitioned with a single
+**Master Boot Record (MBR / `dos`)** primary partition formatted as **FAT32**.
+[Kenwood’s USB requirements](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e3/eng2.html)
+apply strictly to firmware updates even though media playback accepts exFAT or
+GPT drives; GPT-partitioned sticks can stall the update loader. Choose a blank
+drive without security software, music or older firmware.
 
-Prefer a blank FAT32 drive so you can skip formatting. Formatting erases the selected volume or disk. Back up any data first. The volume label is optional.
+Place the three extracted files directly at the drive root with exact names and
+case:
 
-Kenwood’s diagram shows the following names. Check the actual download before
-copying. Place the extracted files at the drive root with their names unchanged.
-
-- `ISPBOOOT.BIN` (three consecutive O’s)
-- `LCCP_N32_mcu.bin`
-- `mcu.bin`
+- `ISPBOOOT.BIN` (three consecutive capital O’s)
+- `LCCP_N32_mcu.bin` (preserve case and both underscores)
+- `mcu.bin` (all lowercase)
 
 ### Check the copy before ejecting
 
-Each file must appear exactly once and have a nonzero size. An overwrite prompt, unexpected firmware, missing file or copy error means **stop**. A failed copy can leave a partial set on the drive.
+Every file must appear once at the root with a nonzero size and zero hidden
+sidecars or extra files.
 
 | Platform | Required check |
 | --- | --- |
-| [Linux in fish, pages 4–5](ddx57-firmware-update-guide.pdf#page=4) | Keep the same fish session and stay in the extraction directory through step 6. Replace the example partition, disk and mount paths with the ones you verified. Step 6 checks the mount again and compares each file byte for byte. Require the final `OK - all three files match` message and a clean listing. |
-| [macOS, page 6](ddx57-firmware-update-guide.pdf#page=6) | In Finder, show all filename extensions. Use **File → Get Info** to compare each file’s size in bytes with the extracted original. |
-| [Windows, page 6](ddx57-firmware-update-guide.pdf#page=6) | In File Explorer, show file name extensions. Compare **Properties → Size** in bytes. Ignore **Size on disk**, which reflects allocation. |
+| [Linux in fish, pages 4–5](ddx57-firmware-update-guide.pdf#page=4) | Verify USB transport, single partition, `PTTYPE=dos` (MBR), `vfat` and `FAT32` via `lsblk`, copy with `cp --update=none-fail` (`coreutils` ≥ 9.6), flush via `sync --file-system` and verify byte for byte with `cmp`. |
+| [macOS, page 6](ddx57-firmware-update-guide.pdf#page=6) | Format with **Master Boot Record** + **MS-DOS (FAT)** if needed, set `VOL="/Volumes/KWUPDATE"` (or your actual volume name, e.g. `"NO NAME"`), run `dot_clean -m "$VOL"` to strip AppleDouble (`._*`) sidecars and compare byte parity with `cmp` alongside Finder **File → Get Info** (note macOS may still keep hidden `.Spotlight-V100` or `.fseventsd` system folders). |
+| [Windows, page 6](ddx57-firmware-update-guide.pdf#page=6) | Confirm **Master Boot Record (MBR)** and **FAT32** (GUI offers FAT32 up to 32 GB; Windows 11 24H2/25H2 CLI `format /FS:FAT32` raises the CLI limit, though Kenwood requires 8–32 GB), then compare SHA-256 digests with PowerShell `Get-FileHash -LiteralPath ISPBOOOT.BIN, LCCP_N32_mcu.bin, mcu.bin -Algorithm SHA256` or `fc.exe /b`. |
 
-Equal sizes can miss differences in content. Use the safe eject procedure for your system after checking the files.
-
-If the contents differ, stop and check the current [Kenwood guide](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e/pdf/20DMXs_FWupdate_en.pdf).
-The firmware archive was not inspected for this revision. No publisher digest
-was visible on the two download pages reviewed. ZIP tests and copy comparisons
-can detect errors but cannot authenticate the publisher.
+No publisher digest appears on Kenwood’s download pages; ZIP integrity tests and
+byte comparisons catch local corruption or copy faults but cannot authenticate
+the publisher.
 
 ## Use the guide in the vehicle
 
-**Park outdoors in a safe, open area.** Set the parking brake and unplug your
-phone from USB. Exhaust can cause [fatal carbon monoxide poisoning](https://www.cdc.gov/carbon-monoxide/about/index.html).
-Never run the engine in an attached garage, even with the door open.
+> [!WARNING]
+> **Park outdoors in a safe, open area.** Set the parking brake and unplug your
+> phone from USB. Vehicle exhaust causes
+> [fatal carbon monoxide poisoning](https://www.cdc.gov/carbon-monoxide/about/index.html)—never
+> run the engine in an attached or enclosed garage, even with the door open.
+> Disable engine **Auto Start-Stop** and keep the engine and receiver on
+> continuously through both stages and reboots.
 
-**Before inserting the drive**, make sure the engine is running and the
-receiver is on. Keep them on through both updates and reboots. If you cannot
-maintain power safely, postpone the update.
-
-Connect the drive directly to the receiver’s USB cable at step 1. The
-[manual, page 22](https://manuals.jvckenwood.com/download/files/B5H-0358-23_K_En.pdf#page=22) excludes hubs and multi-card readers.
-
-Follow all ten steps on [page 7](ddx57-firmware-update-guide.pdf#page=7). Kenwood gives one procedure for both rows.
-Allow about two minutes for ARM Update and three for MCU Update, plus time for
-reboots and checks. Plan for about ten uninterrupted minutes. If the update
-takes longer, keep power on and follow the screen guidance on page 8.
-Use only the controls called for in the [official procedure](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e/pdf/20DMXs_FWupdate_en.pdf). Keep the drive connected during each write. An interruption can leave the receiver unusable. The drive can be hot when removed at steps 5 and 9. Handle it carefully.
+Connect the USB drive directly to the receiver’s rear USB cable (`DC 5 V 1.5 A`).
+The [manual, page 22](https://manuals.jvckenwood.com/download/files/B5H-0358-23_K_En.pdf#page=22)
+excludes USB hubs and multi-card readers. Follow all ten steps on
+[page 7](ddx57-firmware-update-guide.pdf#page=7) in strict stage order (**ARM
+Update first, MCU Update second**—running MCU before ARM can leave the screen
+blank). Plan for about ten uninterrupted minutes. The USB casing may be hot when
+removed at steps 5 and 9.
 
 | Point in the procedure | Action |
 | --- | --- |
-| Steps 1–4 | Connect the drive. Confirm **Yes**, choose **ARM Update** and wait for the first reboot to finish. |
-| Steps 5–8 | Remove and reconnect the drive. Confirm **Yes**, choose **MCU Update** and leave the drive connected through the success message. |
-| Steps 9–10 | Wait for the second reboot to finish. Remove the drive and verify both values against the original row. |
+| Steps 1–4 (Stage 1) | Connect the drive, tap **Yes**, choose **ARM Update** first and wait for the first reboot to finish. |
+| Steps 5–8 (Stage 2) | Remove and reconnect the drive, tap **Yes**, choose **MCU Update** and wait for **MCU Update success!**. |
+| Steps 9–10 (Verify) | Wait for the second reboot, remove the drive and verify both strings in **Software Information**. |
 
 ### Verify the result
 
-After the second reboot, remove the drive and return to **Software Information**. Compare both values with the [expected result for your starting row](ddx57-firmware-update-guide.pdf#page=8).
+Compare both values against your starting row on
+[page 8](ddx57-firmware-update-guide.pdf#page=8) and review the three worked
+outcomes on [page 10](ddx57-firmware-update-guide.pdf#page=10). Row A retains
+`210521_1A` or `210521_1B` alongside `260402-V1.6.*.****`, whereas Row B
+advances to `240525_1E`.
 
-[Page 10](ddx57-firmware-update-guide.pdf#page=10) shows why an unchanged MCU can mean two different things. With the expected APP, a receiver that started on `210521_1A` can still show `210521_1A` after success. A receiver that started on `221207_1E` should now show `240525_1E`. If either value differs from the expected result, record both results, any error and the last screen shown. [Contact Kenwood](https://www.kenwood.com/usa/car/support/) before retrying.
-
-A short blank screen can occur during ARM Update. See page 8 and the
-[Kenwood no-display note](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e3/eng.html) for a continuously blank display lasting
-**more than five minutes**. Never interrupt visible progress on a timer.
-Avoid isolated phase retries and forced resets. Contact Kenwood if uncertain.
+A brief blank display is normal during ARM Update. See page 8 and the
+[Kenwood no-display note](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e3/eng.html)
+only when the display stays continuously blank for **more than five minutes**.
+Per [manual, page 4](https://manuals.jvckenwood.com/download/files/B5H-0358-23_K_En.pdf#page=4),
+**always disconnect the USB device before pressing `<Reset>`** to avoid damaging
+USB data, and never retry a single stage in isolation. After a verified pass,
+recheck presets, EQ, Bass Boost, Time Alignment (manual pp. 50–52), Bluetooth,
+CarPlay/Android Auto, steering-wheel controls and camera triggers.
 
 ## Guide contents
 
 | Page | Task |
 | --- | --- |
-| [1](ddx57-firmware-update-guide.pdf#page=1) | Release overview and linked contents |
-| [2](ddx57-firmware-update-guide.pdf#page=2) | Confirm the model and match both versions |
-| [3](ddx57-firmware-update-guide.pdf#page=3) | Download the firmware and check the USB requirements |
-| [4–5](ddx57-firmware-update-guide.pdf#page=4) | Prepare and verify the drive in fish on Arch Linux or CachyOS |
-| [6](ddx57-firmware-update-guide.pdf#page=6) | Prepare and eject the drive on macOS or Windows |
-| [7](ddx57-firmware-update-guide.pdf#page=7) | Check the drive and vehicle, then follow the ten update steps |
-| [8](ddx57-firmware-update-guide.pdf#page=8) | Verify both results and troubleshoot |
-| [9](ddx57-firmware-update-guide.pdf#page=9) | Open the source documents and support contacts |
-| [10](ddx57-firmware-update-guide.pdf#page=10) | Compare three APP and MCU outcomes and gather the details support needs |
+| [1](ddx57-firmware-update-guide.pdf#page=1) | Release summary, safety notice and linked contents |
+| [2](ddx57-firmware-update-guide.pdf#page=2) | Confirm the model, exclude sibling units and match both versions |
+| [3](ddx57-firmware-update-guide.pdf#page=3) | Download `DDX5707S_10.zip` and verify MBR FAT32 USB requirements |
+| [4–5](ddx57-firmware-update-guide.pdf#page=4) | Prepare, compare and eject the drive in `fish` on Arch Linux or CachyOS |
+| [6](ddx57-firmware-update-guide.pdf#page=6) | Prepare, hash-check and eject the drive on macOS or Windows |
+| [7](ddx57-firmware-update-guide.pdf#page=7) | Check vehicle safety and run the ten-step ARM + MCU procedure |
+| [8](ddx57-firmware-update-guide.pdf#page=8) | Verify both version strings, troubleshoot and test audio/accessories |
+| [9](ddx57-firmware-update-guide.pdf#page=9) | Primary JVCKENWOOD, OS, shell and safety references |
+| [10](ddx57-firmware-update-guide.pdf#page=10) | Compare three `APP` and `MCU` outcomes and prepare support details |
 
-## Verify this PDF
+## Verify the download
 
-In fish, run this from the extracted guide directory. The digest covers the
-documentation PDF only. This edited PDF is unsigned. Its
-[12 December source PDF](https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/blob/66b6b20c37bce1fc7641991f76b362e8b16b2aa7/ddx57-firmware-update-guide.pdf)
-retains the original Content Credentials.
+In `fish`, validate the compiled PDF inline:
 
 ```fish
-printf '%s  %s\n' '5fdf1a759fb954e13eca176843c68008842e7c319831970a7190792d0bb7d4aa' 'ddx57-firmware-update-guide.pdf' | sha256sum --check
+printf '%s  %s\n' '093da9b0ffb23efa94d7b3889ac9dbf4a3352c8fbe5f8263dbaab12d45c7eb26' 'ddx57-firmware-update-guide.pdf' | sha256sum --check --strict -
 ```
 
-Expected output
+Expected output:
 
 ```text
 ddx57-firmware-update-guide.pdf: OK
 ```
 
+This PDF is built with WeasyPrint 70.0 (linearized PDF 1.7, ISO 14289-1
+`PDF/UA-1`, WCAG 2.2 AAA text/link contrast) and is unsigned. The archived
+[12 December PDF](https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/blob/66b6b20c37bce1fc7641991f76b362e8b16b2aa7/ddx57-firmware-update-guide.pdf)
+retains the earlier C2PA Content Credentials.
+
 ## Sources
 
-Reviewed 16 December 2026. Check the model-specific release before starting.
+Reviewed 25 December 2026. Check the model-specific Kenwood portal before
+starting.
 
-- [DDX5707S support](https://www.kenwood.com/cs/ce/index.php?model=DDX5707S&lang=english) · [DDX57S support](https://www.kenwood.com/cs/ce/index.php?model=DDX57S&lang=english) · [Firmware index by model](https://www.kenwood.com/cs/ce/firmware/)
-- [Kenwood firmware update guide](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e/pdf/20DMXs_FWupdate_en.pdf) · [Release notes and software agreement](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e3/eng.html) · [Download confirmation and USB requirements](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e3/eng2.html)
-- [Instruction manual B5H-0358-23](https://manuals.jvckenwood.com/download/files/B5H-0358-23_K_En.pdf) (pp. 22 and 45) · [Kenwood USA support](https://www.kenwood.com/usa/car/support/) · [CDC • Carbon monoxide and vehicles](https://www.cdc.gov/carbon-monoxide/about/index.html)
+- [DDX5707S support](https://www.kenwood.com/cs/ce/index.php?model=DDX5707S&lang=english) · [DDX57S support](https://www.kenwood.com/cs/ce/index.php?model=DDX57S&lang=english) · [Firmware index](https://www.kenwood.com/cs/ce/firmware/) · [US receiver catalog](https://www.kenwood.com/usa/car/caraudio/navigation_multimedia/)
+- [Kenwood 2020 firmware update guide (PDF)](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e/pdf/20DMXs_FWupdate_en.pdf) · [Release notes and software agreement](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e3/eng.html) · [Download confirmation and USB requirements](https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e3/eng2.html)
+- [Instruction manual B5H-0358-23](https://manuals.jvckenwood.com/download/files/B5H-0358-23_K_En.pdf) (pp. 4, 22, 45, 50–52 and 67) · [Kenwood USA support](https://www.kenwood.com/usa/car/support/) · [Kenwood Canada support](https://www.kenwood.com/ca/car/support/) · [CDC • Carbon monoxide and vehicles](https://www.cdc.gov/carbon-monoxide/about/index.html)
 - Apple · [Disk Utility • Format a disk](https://support.apple.com/guide/disk-utility/format-a-disk-for-windows-computers-dskutl1010/mac) · [Partition schemes](https://support.apple.com/guide/disk-utility/partition-schemes-dsku1c614201/mac) · [Expand a ZIP](https://support.apple.com/guide/mac-help/zip-and-unzip-files-and-folders-on-mac-mchlp2528/mac) · [Copy and eject](https://support.apple.com/guide/mac-help/connect-storage-devices-mac-mchl027f1d66/mac) · [Finder settings](https://support.apple.com/guide/mac-help/change-finder-settings-on-mac-mchlp2803/mac) · [Get Info](https://support.apple.com/guide/mac-help/get-file-folder-and-disk-information-on-mac-mchlp1774/mac)
-- Microsoft · [Disk Management](https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/disk-management-in-windows) · [Extract All](https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files) · [Safely remove hardware](https://support.microsoft.com/en-us/windows/hardware/safely-remove-hardware-in-windows) · [File extensions](https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows) · [Size in Properties](https://support.microsoft.com/en-us/onedrive/onedrive-sizes-and-dates-don-t-match)
-- Arch Linux · [pacman](https://man.archlinux.org/man/pacman.8) · [lsblk](https://man.archlinux.org/man/lsblk.8.en) · [mkfs.fat](https://man.archlinux.org/man/mkfs.fat.8.en) · [findmnt](https://man.archlinux.org/man/findmnt.8.en) · [udisksctl](https://man.archlinux.org/man/udisksctl.1.en) · [udevadm](https://man.archlinux.org/man/udevadm.8.en)
+- Microsoft · [Disk Management](https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/disk-management-in-windows) · [Extract All](https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files) · [Safely remove hardware](https://support.microsoft.com/en-us/windows/hardware/safely-remove-hardware-in-windows) · [File extensions](https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows) · [PowerShell Get-FileHash](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash)
+- Arch Linux · [pacman](https://man.archlinux.org/man/pacman.8.en) · [lsblk](https://man.archlinux.org/man/lsblk.8.en) · [mkfs.fat](https://man.archlinux.org/man/mkfs.fat.8.en) · [findmnt](https://man.archlinux.org/man/findmnt.8.en) · [udisksctl](https://man.archlinux.org/man/udisksctl.1.en) · [udevadm](https://man.archlinux.org/man/udevadm.8.en)
 - File tools · [unzip](https://man.archlinux.org/man/unzip.1.en) · [mktemp](https://man.archlinux.org/man/mktemp.1.en) · [ls](https://man.archlinux.org/man/ls.1.en) · [cp](https://man.archlinux.org/man/cp.1.en) · [sync](https://man.archlinux.org/man/sync.1.en) · [cmp](https://man.archlinux.org/man/cmp.1.en) · [sha256sum](https://man.archlinux.org/man/sha256sum.1.en)
-- Shell · [fish language](https://fishshell.com/docs/current/language.html) · [fish set](https://fishshell.com/docs/current/cmds/set.html) · [fish and](https://fishshell.com/docs/current/cmds/and.html)
+- Shell & license · [fish language](https://fishshell.com/docs/current/language.html) · [fish set](https://fishshell.com/docs/current/cmds/set.html) · [fish and](https://fishshell.com/docs/current/cmds/and.html) · [fish 4.10.0 release notes](https://fishshell.com/docs/current/relnotes.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-## Attribution and scope
+## License and scope
 
-Adapted from [ryanmusante’s original project revision](https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/tree/0c8ff34d4488d1652570439a4dd720696bf55445). The guide
-text, figures and layout remain under [CC BY 4.0](LICENSE). Revision 1.2.2
-clarifies market coverage, safety and verification, and repairs PDF navigation. See [CHANGELOG.md](CHANGELOG.md).
-JVCKENWOOD retains its firmware and official documentation. Neither is
-redistributed here. This independent guide carries no warranty. The archive and copy checks were exercised with dummy files on a local file system using fish 3.6.0, 4.0.2 and 4.9.3. No Kenwood firmware, physical receiver or USB drive was tested.
+© 2026 Ryan Musante. The guide text, layout and PDF are licensed under [CC BY 4.0](LICENSE)
+([https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/)).
+See [CHANGELOG.md](CHANGELOG.md) for release history. JVCKENWOOD retains all rights
+to its firmware, trademarks and official manuals; none are redistributed here.
+This independent guide carries no warranty. Archive and byte-comparison
+workflows were tested with dummy files on CachyOS and Linux using `fish` 3.6.0,
+4.0.2, 4.9.3 and 4.10.0; no Kenwood firmware binary, physical receiver or
+vehicle installation was tested.
